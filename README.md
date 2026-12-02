@@ -11,3 +11,7 @@ A standalone browser application calls a separate Express API. The API handles t
 Production needs its own CapZero registration, verified account and sender domains, server credential, and HTTPS front end. Keep cookies, authorization headers and callback query strings out of server logs. The sample API stores opaque sessions in SQLite on a single persistent Node instance. For multiple instances, share a transactional store. The server helper comes from the [public Express integration](https://github.com/Upved-org/capzero-auth-express) at the revision pinned in the lockfile.
 
 `npm test` checks access refusals with synthetic settings. `npm run build` builds the application.
+
+## Add to an existing application
+
+Mount the login and account UI from src/main.jsx in your React app and connect its buttons to the same-origin paths in src/customer.js. Run api.js as a separate server. Route the auth and API paths to it with your existing reverse proxy. Configure environment variables in the API process.
