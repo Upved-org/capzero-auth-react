@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { customer } from "./customer.js";
 function Account() {
   const [state, setState] = useState({ loading: true });
+  const accountPage = window.location.pathname === "/account";
   const load = () =>
     customer()
       .then((subject) => setState({ subject }))
@@ -31,9 +32,16 @@ function Account() {
           </form>
         </>
       ) : (
-        <form action="/login" method="post">
-          <button>Sign in</button>
-        </form>
+        <>
+          {accountPage && (
+            <form action="/refresh" method="post">
+              <button>Refresh session</button>
+            </form>
+          )}
+          <form action="/login" method="post">
+            <button>{accountPage ? "Sign in again" : "Sign in"}</button>
+          </form>
+        </>
       )}
     </main>
   );
